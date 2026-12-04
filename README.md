@@ -26,8 +26,9 @@ Tech.Care is a healthcare dashboard designed to display essential patient inform
 
 ### Healthcare Dashboard
 
-![Healthcare Dashboard](screenshots/dashboard.png)
+## Screenshots
 
+![Healthcare Dashboard](screenshots/dashboard.png)
 ## 📂 Project Structure
 
 ```text
