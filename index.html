@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+
+    <title>Tech.Care | Healthcare Dashboard</title>
+    
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+   <!-- ========================= -->
+<!-- HEADER / NAVBAR -->
+<!-- ========================= -->
+
+<header class="top-header">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <h1>Tech.Care</h1>
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <nav class="nav-menu">
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Overview</span>
+        </a>
+
+        <a href="#" class="nav-item active">
+            <span class="nav-icon">♟</span>
+            <span>Patients</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>Schedule</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">□</span>
+            <span>Message</span>
+        </a>
+
+        <a href="#" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Transactions</span>
+        </a>
+
+    </nav>
+
+
+    <!-- DOCTOR PROFILE -->
+    <div class="doctor-section">
+
+        <img
+            src="images/doctor.png"
+            alt="Dr. Jose Simmons"
+            class="doctor-image"
+        >
+
+        <div class="doctor-info">
+            <h4>Dr. Jose Simmons</h4>
+            <p>General Practitioner</p>
+        </div>
+
+        <div class="header-divider"></div>
+
+        <button class="settings-btn">
+            ⚙
+        </button>
+
+        <button class="more-btn">
+            ⋮
+        </button>
+
+    </div>
+
+</header>
+<!-- ========================================= -->
+<!-- MAIN DASHBOARD CONTENT -->
+<!-- ========================================= -->
+
+<main class="dashboard-content">
+
+
+    <!-- ========================================= -->
+    <!-- LEFT SIDE - PATIENT LIST -->
+    <!-- ========================================= -->
+
+    <aside class="patients-section">
+
+        <div class="patients-header">
+            <h2>Patients</h2>
+            <span>⌕</span>
+        </div>
+
+        <div id="patientsList">
+
+            <div class="patient-item">
+                <img src="images/emily.png" alt="Emily Williams">
+                <div>
+                    <h4>Emily Williams</h4>
+                    <p>Female, 18</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/ryan.png" alt="Ryan Johnson">
+                <div>
+                    <h4>Ryan Johnson</h4>
+                    <p>Male, 45</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/brandon.png" alt="Brandon Mitchell">
+                <div>
+                    <h4>Brandon Mitchell</h4>
+                    <p>Male, 36</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item active-patient">
+                <img src="images/jessica.png" alt="Jessica Taylor">
+                <div>
+                    <h4>Jessica Taylor</h4>
+                    <p>Female, 28</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/samantha.png" alt="Samantha Johnson">
+                <div>
+                    <h4>Samantha Johnson</h4>
+                    <p>Female, 56</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/ashley.png" alt="Ashley Martinez">
+                <div>
+                    <h4>Ashley Martinez</h4>
+                    <p>Female, 54</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/olivia.png" alt="Olivia Brown">
+                <div>
+                    <h4>Olivia Brown</h4>
+                    <p>Female, 32</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+            <div class="patient-item">
+                <img src="images/tyler.png" alt="Tyler Davis">
+                <div>
+                    <h4>Tyler Davis</h4>
+                    <p>Male, 19</p>
+                </div>
+                <span>•••</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ========================================= -->
+    <!-- CENTER COLUMN -->
+    <!-- ========================================= -->
+
+    <div class="center-column">
+
+
+        <!-- ========================================= -->
+        <!-- DIAGNOSIS HISTORY -->
+        <!-- ========================================= -->
+
+        <section class="diagnosis-history">
+
+            <h2>Diagnosis History</h2>
+
+
+            <!-- ========================================= -->
+            <!-- BLOOD PRESSURE -->
+            <!-- ========================================= -->
+
+            <div class="blood-pressure-card">
+
+
+                <!-- LEFT SIDE OF BLOOD PRESSURE -->
+
+                <div class="blood-pressure-chart">
+
+                    <div class="blood-pressure-header">
+
+                        <h3>Blood Pressure</h3>
+
+                        <select id="historyRange">
+                            <option>Last 6 months</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- Chart.js will create graph here -->
+
+                    <div class="chart-container">
+
+                        <canvas id="bloodPressureChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT SIDE OF BLOOD PRESSURE -->
+
+                <div class="blood-pressure-info">
+
+
+                    <!-- SYSTOLIC -->
+
+                    <div class="pressure-info">
+
+                        <div class="pressure-title">
+
+                            <span class="systolic-circle"></span>
+
+                            <strong>Systolic</strong>
+
+                        </div>
+
+                        <h2 id="systolicValue">
+                            160
+                        </h2>
+
+                        <p id="systolicStatus">
+                            ▲ Higher than Average
+                        </p>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- DIASTOLIC -->
+
+                    <div class="pressure-info">
+
+                        <div class="pressure-title">
+
+                            <span class="diastolic-circle"></span>
+
+                            <strong>Diastolic</strong>
+
+                        </div>
+
+                        <h2 id="diastolicValue">
+                            78
+                        </h2>
+
+                        <p id="diastolicStatus">
+                            ▼ Lower than Average
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- THREE VITAL CARDS -->
+            <!-- ========================================= -->
+
+            <div class="vital-cards">
+
+
+                <!-- RESPIRATORY RATE -->
+
+                <div class="vital-card respiratory-card">
+
+                    <div class="vital-icon">
+                        🫁
+                    </div>
+
+                    <p class="vital-name">
+                        Respiratory Rate
+                    </p>
+
+                    <h2 id="respiratoryRate">
+                        20 bpm
+                    </h2>
+
+                    <p id="respiratoryStatus">
+                        Normal
+                    </p>
+
+                </div>
+
+
+
+                <!-- TEMPERATURE -->
+
+                <div class="vital-card temperature-card">
+
+                    <div class="vital-icon">
+                        🌡️
+                    </div>
+
+                    <p class="vital-name">
+                        Temperature
+                    </p>
+
+                    <h2 id="temperature">
+                        98.6°F
+                    </h2>
+
+                    <p id="temperatureStatus">
+                        Normal
+                    </p>
+
+                </div>
+
+
+
+                <!-- HEART RATE -->
+
+                <div class="vital-card heart-card">
+
+                    <div class="vital-icon">
+                        ❤️
+                    </div>
+
+                    <p class="vital-name">
+                        Heart Rate
+                    </p>
+
+                    <h2 id="heartRate">
+                        78 bpm
+                    </h2>
+
+                    <p id="heartRateStatus">
+                        ▼ Lower than Average
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- DIAGNOSTIC LIST -->
+        <!-- THIS COMES BELOW DIAGNOSIS HISTORY -->
+        <!-- ========================================= -->
+
+        <section class="diagnostic-section">
+
+            <h2>Diagnostic List</h2>
+
+
+            <div class="diagnostic-table-wrapper">
+
+                <table class="diagnostic-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Problem/Diagnosis
+                            </th>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="diagnosticBody">
+
+                        <tr>
+
+                            <td>
+                                Hypertension
+                            </td>
+
+                            <td>
+                                Chronic high blood pressure
+                            </td>
+
+                            <td>
+                                Under Observation
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Type 2 Diabetes
+                            </td>
+
+                            <td>
+                                Insulin resistance and elevated blood sugar
+                            </td>
+
+                            <td>
+                                Cured
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Asthma
+                            </td>
+
+                            <td>
+                                Recurrent episodes of bronchial constriction
+                            </td>
+
+                            <td>
+                                Inactive
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- RIGHT COLUMN -->
+    <!-- ========================================= -->
+
+    <aside class="right-column">
+
+
+        <!-- ========================================= -->
+        <!-- PATIENT PROFILE -->
+        <!-- ========================================= -->
+
+        <section class="patient-profile">
+
+            <img
+                id="profileImage"
+                src="images/jessica.png"
+                alt="Jessica Taylor"
+                class="profile-image"
+            >
+
+            <h2 id="patientName">
+                Jessica Taylor
+            </h2>
+
+
+            <div class="profile-details">
+
+
+                <div class="profile-item">
+
+                    <span>📅</span>
+
+                    <div>
+                        <p>Date Of Birth</p>
+                        <strong id="dateOfBirth">
+                            August 23, 1996
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>♀</span>
+
+                    <div>
+                        <p>Gender</p>
+                        <strong id="gender">
+                            Female
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>☎</span>
+
+                    <div>
+                        <p>Contact Info.</p>
+                        <strong id="phone">
+                            (415) 555-1234
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>☎</span>
+
+                    <div>
+                        <p>Emergency Contacts</p>
+                        <strong id="emergencyContact">
+                            (415) 555-5678
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>🛡</span>
+
+                    <div>
+                        <p>Insurance Provider</p>
+
+                        <strong id="insuranceProvider">
+                            Sunshine Health Assurance
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="information-button">
+                Show All Information
+            </button>
+
+        </section>
+
+
+
+        <!-- ========================================= -->
+        <!-- LAB RESULTS -->
+        <!-- IMPORTANT: LAB RESULTS GO HERE -->
+        <!-- ========================================= -->
+
+        <section class="lab-results">
+
+            <h2>Lab Results</h2>
+
+            <div id="labResults">
+
+
+                <div class="lab-item">
+
+                    <span>
+                        Blood Tests
+                    </span>
+
+                    <button class="download-button">
+                        ↓
+                    </button>
+
+                </div>
+
+
+                <div class="lab-item">
+
+                    <span>
+                        CT Scans
+                    </span>
+
+                    <button class="download-button">
+                        ↓
+                    </button>
+
+                </div>
+
+
+                <div class="lab-item">
+
+                    <span>
+                        Radiology Reports
+                    </span>
+
+                    <button class="download-button">
+                        ↓
+                    </button>
+
+                </div>
+
+
+                <div class="lab-item">
+
+                    <span>
+                        X-Rays
+                    </span>
+
+                    <button class="download-button">
+                        ↓
+                    </button>
+
+                </div>
+
+
+                <div class="lab-item">
+
+                    <span>
+                        Urine Test
+                    </span>
+
+                    <button class="download-button">
+                        ↓
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </aside>
+
+
+</main>
+
+    <script src="script.js"></script>
+</body>
+</html>
